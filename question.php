@@ -7,7 +7,7 @@ $suivants = [];
 $total = [];
 
 // Lire le fichier fra_mixed_2009_100K-sentences.txt
-$fichier = fopen("fra_mixed_2009_10K-sentences.txt", "r");
+$fichier = fopen("fra_wikipedia_2021_10K-sentences.txt", "r");
 if ($fichier) {
     while (($phrase = fgets($fichier)) !== false) {
         $antepenultieme = "";

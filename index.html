@@ -84,7 +84,7 @@ body > main {
         <footer class="container">
             <form id="formulaire" action="question.php" method="post" role="group">
                 <textarea id="question" name="question" placeholder="Ma question" required></textarea>
-                <button id="bouton_envoyer" type="submit">Envoyer</button>
+                <button id="bouton_envoyer" type="submit">?</button>
             </form>
         </footer>
         <dialog id="boite_synthese_vocale">
@@ -190,6 +190,8 @@ body > main {
                 if (bouton_envoyer.disabled == true) return;
 
                 bouton_envoyer.disabled = true;
+                let bouton_envoyer_innerHTML = bouton_envoyer.innerHTML;
+                bouton_envoyer.innerHTML = "";
                 bouton_envoyer.setAttribute("aria-busy", true)
                 const formulaireData = new FormData(formulaire);
                 const citation = document.createElement('article');
@@ -206,7 +208,7 @@ body > main {
                     method: formulaire.method,
                     body: formulaireData
                 });
-                paragraphe.setAttribute('aria-busy', 'false');
+                paragraphe.setAttribute('aria-busy', 'true');
                 const reponse = await requete.text();
                 paragraphe.setAttribute('aria-busy', 'false');
                 
@@ -233,6 +235,7 @@ body > main {
                     conversation.scrollTop = conversation.scrollHeight;
                     bouton_envoyer.disabled = false;
                     bouton_envoyer.setAttribute("aria-busy", false);
+                    bouton_envoyer.innerHTML = bouton_envoyer_innerHTML;
                     question.focus()
                 }, t);
             })
