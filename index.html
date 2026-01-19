@@ -235,10 +235,11 @@ function charger_voix() {
     }
 
     speechSynthesis.removeEventListener('voiceschanged', charger_voix);
+    
     utterance = new SpeechSynthesisUtterance();
     utterance.lang = langue;
     utterance.rate = 1;
-    speechSynthesis.speak(utterance);
+    
     liste_voix.forEach((voix, i) => {
         const option = document.createElement('option');
         option.value = i;
